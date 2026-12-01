@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ioana Service Câmpina</title>
+<meta name="description" content="Ioana Service – service auto și stație ITP în Câmpina, din 1991. Diagnoză computerizată, mecanică, electrică, tinichigerie, vopsitorie, vulcanizare, ITP auto, moto și camioane.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sturdy, local, trustworthy — a workshop that has done this since 1991
+   IDEA: the service bay — a car on the lift, the job card, the ITP sticker
+   PICTURE: layered SVG garage bay with a car raised on a lift, hills of Prahova behind
+   COLOUR and TYPE: graphite + signal red + warm white; Barlow Condensed signage + Barlow
+   LAYOUT: full-width bands, hero split, service grid, two locations, booking form */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4f0,#121317);--ink:light-dark(#17181c,#ecebe7);--mut:light-dark(#5b5d63,#a4a6ad);
+--card:light-dark(#ffffff,#1b1d22);--line:light-dark(#e2ded6,#2a2d33);
+--dk:#17181c;--dk2:#22242a;--red:#d7261e;--red2:#b81e17;--paper:#f6f4f0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:22px;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn svg{width:20px;height:20px}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red2)}
+.btn.ghost{border-color:currentColor;background:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--dk);color:#fff;border-bottom:3px solid var(--red)}
+.hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Barlow Condensed";font-weight:700;font-size:26px;letter-spacing:.5px}
+.logo b{color:var(--red)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:4px;font-weight:500;opacity:.9}
+nav a:hover{background:#ffffff14;opacity:1}
+.hd .btn{min-height:42px;padding:0 16px}
+@media(max-width:900px){nav{display:none}.hd .btn{margin-left:auto}}
+/* hero */
+.hero{background:var(--dk);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:19px;color:#d4d4d8;max-width:34em;margin:18px 0 28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .fig{aspect-ratio:16/11;border-radius:10px;overflow:hidden}
+.hero .fig svg{width:100%;height:100%;display:block}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;padding:4px 10px;border-radius:3px;margin-bottom:16px;font-size:15px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* facts */
+.facts{background:var(--red);color:#fff;padding:22px max(5vw,16px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.facts div{display:flex;flex-direction:column}
+.facts strong{font-family:"Barlow Condensed";font-size:34px;line-height:1}
+.facts span{opacity:.92}
+@media(max-width:700px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* services */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head p{color:var(--mut);max-width:36em;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.svc svg{width:38px;height:38px;color:var(--red)}
+.svc p{margin:0;color:var(--mut);font-size:15.5px}
+/* itp */
+.itp{background:var(--dk2);color:#fff}
+.itp .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.sticker{aspect-ratio:1;max-width:300px;width:100%;margin:auto}
+.itp ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+.itp li{display:flex;gap:12px;align-items:start}
+.itp li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/14px no-repeat}
+.itp p{color:#c9c9ce}
+@media(max-width:760px){.itp .wrap{grid-template-columns:minmax(0,1fr)}.sticker{max-width:200px}}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.about p{color:var(--mut);margin:16px 0 0}
+.why{display:grid;gap:14px}
+.why div{border-left:4px solid var(--red);background:var(--card);padding:14px 18px;border-radius:0 6px 6px 0}
+.why b{display:block;font-size:17px}
+.why span{color:var(--mut);font-size:15.5px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+/* locations */
+.locs{background:var(--card);border-block:1px solid var(--line)}
+.lc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.loc{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.loc .map{height:150px;background:var(--dk2)}
+.loc .map svg{width:100%;height:100%;display:block}
+.loc .in{padding:22px}
+.loc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0 18px}
+.loc dt{color:var(--mut)}.loc dd{margin:0;font-weight:500}
+.loc .row{display:flex;gap:10px;flex-wrap:wrap}
+.loc .btn{min-height:44px;padding:0 16px;font-size:15px}
+.hrs{width:100%;border-collapse:collapse;margin-top:6px}
+.hrs td{padding:5px 0;border-bottom:1px dashed var(--line)}.hrs td:last-child{text-align:right;white-space:nowrap;font-weight:500}
+@media(max-width:760px){.lc{grid-template-columns:minmax(0,1fr)}}
+/* booking */
+.book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+.book aside p{color:var(--mut)}
+form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+.out{grid-column:1/-1;display:none;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:16px}
+.out.on{display:block}
+.out p{margin:0 0 12px}
+.err{color:var(--red);font-weight:500;font-size:15px;grid-column:1/-1;margin:0;min-height:0}
+@media(max-width:760px){.book .wrap{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--red);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 14px;color:var(--mut);max-width:60em}
+/* footer */
+footer{background:var(--dk);color:#c9c9ce;padding:48px max(5vw,16px) 96px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+footer h3{color:#fff;font-size:20px;margin-bottom:10px}
+footer p{margin:4px 0}
+footer a{color:#fff}
+.legal{max-width:1240px;margin:32px auto 0;padding-top:20px;border-top:1px solid #33363d;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+/* mobile call bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr;background:var(--dk);border-top:3px solid var(--red)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;color:#fff;font-weight:600;text-decoration:none}
+.bar a+a{background:#1f9d55}
+.bar svg{width:20px;height:20px}
+@media(max-width:700px){.bar{display:grid}}
+@media(min-width:701px){footer{padding-bottom:48px}}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.car{animation:lift 6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.car{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+ <symbol id="s-diag" viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 21h5l3-6 4 10 3-6h7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 33h10" stroke="currentColor" stroke-width="2.5"/></symbol>
+ <symbol id="s-mec" viewBox="0 0 40 40"><path d="M27 6a7 7 0 0 0-6.6 9.3L7 28.7a2.8 2.8 0 0 0 4 4l13.4-13.4A7 7 0 0 0 33.6 11l-4.4 4.4-4-1-1-4L28.6 6A7 7 0 0 0 27 6z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+ <symbol id="s-el" viewBox="0 0 40 40"><path d="M22 4L10 22h9l-2 14 13-19h-9z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+ <symbol id="s-brk" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 13a14 14 0 0 1 9-7" fill="none" stroke="currentColor" stroke-width="6"/></symbol>
+ <symbol id="s-oil" viewBox="0 0 40 40"><path d="M20 6s-9 11-9 17a9 9 0 0 0 18 0c0-6-9-17-9-17z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 24a5 5 0 0 0 5 5" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+ <symbol id="s-tyre" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 5v8M20 27v8M5 20h8M27 20h8" stroke="currentColor" stroke-width="2.5"/></symbol>
+ <symbol id="s-body" viewBox="0 0 40 40"><path d="M5 26v-5l4-8h22l4 8v5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="28" r="3.5" fill="currentColor"/><circle cx="28" cy="28" r="3.5" fill="currentColor"/><path d="M11 13l2-5" stroke="currentColor" stroke-width="2.5"/></symbol>
+ <symbol id="s-paint" viewBox="0 0 40 40"><rect x="8" y="5" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M28 10h5v8H18v5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="15" y="23" width="6" height="12" rx="1.5" fill="currentColor"/></symbol>
+ <symbol id="s-ac" viewBox="0 0 40 40"><path d="M20 4v32M6 12l28 16M6 28l28-16" stroke="currentColor" stroke-width="2.5"/><path d="M16 7l4 4 4-4M16 33l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+ <symbol id="s-glass" viewBox="0 0 40 40"><path d="M5 28L9 11h22l4 17z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 22l5-6M20 23l3-4" stroke="currentColor" stroke-width="2.5"/></symbol>
+ <symbol id="s-tow" viewBox="0 0 40 40"><path d="M3 27V15h14v12M17 19h7l4 5v3H17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M3 15l10-8 4 4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="9" cy="29" r="3" fill="currentColor"/><circle cx="24" cy="29" r="3" fill="currentColor"/><path d="M28 24h9" stroke="currentColor" stroke-width="2.5"/></symbol>
+ <symbol id="s-moto" viewBox="0 0 40 40"><circle cx="9" cy="27" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="31" cy="27" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 27l7-10h8l7 10M24 17l-3-6h-4M18 22h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header>
+ <div class="hd">
+  <a class="logo" href="#top" aria-label="Ioana Service – acasă">
+   <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#d7261e"/><path d="M27 8a7 7 0 0 0-6.6 9.3L9 28.7a2.8 2.8 0 0 0 4 4l11.4-11.4A7 7 0 0 0 33.6 13l-4.4 4.4-4-1-1-4L28.6 8z" fill="#fff"/></svg>
+   IOANA <b>SERVICE</b></a>
+  <nav aria-label="Meniu">
+   <a href="#servicii">Servicii</a><a href="#itp">ITP</a><a href="#despre">Despre noi</a><a href="#locatii">Locații</a><a href="#programare">Programare</a><a href="#intrebari">Întrebări</a>
+  </nav>
+  <a class="btn red" href="tel:+40244333724"><svg><use href="#i-phone"/></svg>0244 333 724</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">Câmpina · din 1991</span>
+   <h1>Service auto și stație ITP în Câmpina</h1>
+   <p class="lead">Diagnoză computerizată, mecanică, electrică, tinichigerie, vopsitorie și ITP pentru autoturisme, motociclete și camioane. Totul într-un singur loc, pe strada George Coșbuc.</p>
+   <div class="ctas">
+    <a class="btn red" href="#programare">Programează-te online</a>
+    <a class="btn ghost" href="tel:+40244333724"><svg><use href="#i-phone"/></svg>Sună acum</a>
+   </div>
+  </div>
+  <div class="fig" role="img" aria-label="Ilustrație: mașină ridicată pe elevator într-un atelier, cu dealurile Prahovei în fundal">
+   <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b267"/><stop offset=".55" stop-color="#e86f4f"/><stop offset="1" stop-color="#7a2f3a"/></linearGradient>
+     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f36"/><stop offset="1" stop-color="#1c1e23"/></linearGradient>
+     <linearGradient id="carb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8443a"/><stop offset="1" stop-color="#a51b15"/></linearGradient>
+     <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d45"/><stop offset="1" stop-color="#22242a"/></linearGradient>
+     <radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="640" height="440" fill="url(#wall)"/>
+    <!-- open bay door showing hills -->
+    <rect x="70" y="60" width="500" height="250" fill="url(#sky)"/>
+    <circle cx="460" cy="150" r="34" fill="#ffe2a8" opacity=".9"/>
+    <path d="M70 250 L160 190 L240 230 L330 160 L420 220 L500 180 L570 215 V310 H70Z" fill="#5a2a3a"/>
+    <path d="M70 280 L150 240 L250 270 L350 225 L450 265 L570 240 V310 H70Z" fill="#3b1f2c"/>
+    <g fill="#2a1820"><path d="M120 300v-30l8-14 8 14v30z"/><path d="M505 300v-36l9-16 9 16v36z"/><path d="M200 302v-22l6-11 6 11v22z"/></g>
+    <!-- door frame + rolled shutter -->
+    <rect x="58" y="44" width="524" height="22" fill="#3c4048"/>
+    <g stroke="#4a4f58" stroke-width="2"><path d="M70 52h500M70 58h500"/></g>
+    <rect x="58" y="44" width="12" height="270" fill="#3c4048"/><rect x="570" y="44" width="12" height="270" fill="#3c4048"/>
+    <!-- floor -->
+    <path d="M0 310 H640 V440 H0Z" fill="url(#flr)"/>
+    <path d="M0 310 H640" stroke="#d7261e" stroke-width="4"/>
+    <g stroke="#ffffff" stroke-opacity=".07" stroke-width="2"><path d="M0 360H640M0 405H640M160 310L110 440M320 310V440M480 310L530 440"/></g>
+    <!-- lamp cone -->
+    <path d="M320 0 L170 330 H470Z" fill="url(#lamp)"/>
+    <rect x="290" y="0" width="60" height="10" rx="3" fill="#565b65"/>
+    <!-- lift posts -->
+    <rect x="150" y="150" width="20" height="170" fill="#c9cbd0"/><rect x="150" y="150" width="6" height="170" fill="#eef0f3"/>
+    <rect x="470" y="150" width="20" height="170" fill="#c9cbd0"/><rect x="484" y="150" width="6" height="170" fill="#9a9da4"/>
+    <rect x="140" y="316" width="40" height="8" rx="2" fill="#8d9097"/><rect x="460" y="316" width="40" height="8" rx="2" fill="#8d9097"/>
+    <g class="car">
+     <rect x="160" y="238" width="320" height="10" rx="3" fill="#7d8088"/>
+     <!-- car -->
+     <ellipse cx="320" cy="244" rx="150" ry="6" fill="#000" opacity=".35"/>
+     <path d="M182 222 C182 200 200 192 226 190 L262 160 C270 152 282 148 296 148 H372 C390 148 402 154 412 166 L436 190 C462 194 470 204 470 222 V230 H182Z" fill="url(#carb)"/>
+     <path d="M270 166 C276 160 284 157 294 157 H336 V190 H246Z" fill="#26303d"/>
+     <path d="M346 157 H372 C384 157 393 162 400 170 L418 190 H346Z" fill="#26303d"/>
+     <path d="M276 166 L292 160 L270 186 H258Z" fill="#fff" opacity=".18"/>
+     <path d="M190 206 H470" stroke="#ff8a7f" stroke-width="2" opacity=".6"/>
+     <rect x="452" y="200" width="16" height="8" rx="2" fill="#ffe7a1"/>
+     <rect x="183" y="202" width="12" height="8" rx="2" fill="#ffb3a8"/>
+     <g><circle cx="238" cy="230" r="24" fill="#16171b"/><circle cx="238" cy="230" r="12" fill="#9ea2aa"/><circle cx="238" cy="230" r="4" fill="#16171b"/></g>
+     <g><circle cx="414" cy="230" r="24" fill="#16171b"/><circle cx="414" cy="230" r="12" fill="#9ea2aa"/><circle cx="414" cy="230" r="4" fill="#16171b"/></g>
+    </g>
+    <!-- tool cart + tyres -->
+    <g transform="translate(28 330)"><rect width="90" height="70" rx="4" fill="#d7261e"/><rect width="90" height="8" fill="#ff5148"/><path d="M10 28h70M10 48h70" stroke="#8f1611" stroke-width="3"/><circle cx="14" cy="76" r="6" fill="#111"/><circle cx="76" cy="76" r="6" fill="#111"/></g>
+    <g transform="translate(540 340)" fill="#16171b"><rect width="72" height="22" rx="10"/><rect y="24" width="72" height="22" rx="10"/><rect y="48" width="72" height="22" rx="10"/></g>
+    <g stroke="#2e3036" stroke-width="2"><path d="M548 351h56M548 375h56M548 399h56"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="facts" aria-label="Pe scurt">
+ <div class="wrap">
+  <div><strong>35 de ani</strong><span>de activitate în Câmpina</span></div>
+  <div><strong>2 locații</strong><span>George Coșbuc și Orizontului</span></div>
+  <div><strong>ITP</strong><span>auto, moto și camioane</span></div>
+  <div><strong>Sâmbătă</strong><span>deschis până la 12:00</span></div>
+ </div>
+</section>
+
+<section class="band" id="servicii">
+ <div class="wrap">
+  <div class="head"><div><h2>Servicii</h2><p>De la o schimbare de ulei până la reparații de caroserie, mașina rămâne la un singur service.</p></div><a class="btn red" href="#programare">Cere o programare</a></div>
+  <div class="grid" id="svcs"></div>
+ </div>
+</section>
+
+<section class="band itp" id="itp">
+ <div class="wrap">
+  <svg class="sticker" viewBox="0 0 200 200" role="img" aria-label="Ilustrație: timbru ITP">
+   <circle cx="100" cy="100" r="96" fill="#d7261e"/><circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/>
+   <text x="100" y="96" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58" fill="#fff">ITP</text>
+   <text x="100" y="126" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="16" fill="#fff">Câmpina</text>
+   <path d="M70 142h60" stroke="#fff" stroke-width="3"/>
+  </svg>
+  <div>
+   <h2>Stație ITP autorizată</h2>
+   <p>Faceți inspecția tehnică periodică la noi, fără drumuri în plus. Dacă apare ceva la verificare, rezolvăm pe loc în service.</p>
+   <ul>
+    <li>ITP pentru autoturisme și autoutilitare</li>
+    <li>ITP pentru motociclete</li>
+    <li>ITP pentru camioane</li>
+    <li>Remedierea defectelor în același loc, dacă este nevoie</li>
+   </ul>
+   <a class="btn red" href="#programare">Programează ITP</a>
+  </div>
+ </div>
+</section>
+
+<section class="band about" id="despre">
+ <div class="wrap">
+  <div>
+   <h2>Un service de familie, cu tradiție în Câmpina</h2>
+   <p>Ioana Service funcționează din 1991 pe strada George Coșbuc. În peste trei decenii am reparat mii de mașini din Câmpina și din împrejurimi, iar mulți clienți ne trec pragul de la prima până la ultima lor mașină.</p>
+   <p>Lucrăm cu echipamente de diagnoză computerizată și cu mecanici care cunosc atât mașinile noi, cât și pe cele mai vechi.</p>
+  </div>
+  <div class="why">
+   <div><b>Totul într-un singur loc</b><span>Diagnoză, reparație, vopsitorie și ITP, fără să umblați între ateliere.</span></div>
+   <div><b>Explicăm înainte să reparăm</b><span>Aflați ce are mașina și cât costă înainte de a începe lucrarea.</span></div>
+   <div><b>Experiență din 1991</b><span>O echipă stabilă, cu oameni care cunosc mașinile din zonă.</span></div>
+   <div><b>Ajutor și când nu porniți</b><span>Tractare și depanare dacă mașina nu mai poate ajunge singură.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band locs" id="locatii">
+ <div class="wrap">
+  <div class="head"><div><h2>Locații și program</h2><p>Două puncte de lucru în Câmpina.</p></div></div>
+  <div class="lc" id="lc"></div>
+ </div>
+</section>
+
+<section class="band book" id="programare">
+ <div class="wrap">
+  <aside>
+   <h2>Programare online</h2>
+   <p>Completați formularul și trimiteți cererea direct pe WhatsApp. Vă confirmăm ora cât mai repede, în programul de lucru.</p>
+   <p>Preferați telefonul? Sunați la <a href="tel:+40244333724"><b>0244 333 724</b></a> sau <a href="tel:+40735875310"><b>0735 875 310</b></a>.</p>
+  </aside>
+  <form id="f" novalidate>
+   <label>Nume<input id="nm" autocomplete="name" required></label>
+   <label>Telefon<input id="tl" type="tel" autocomplete="tel" inputmode="tel" required></label>
+   <label>Mașina (marcă, model)<input id="cr" placeholder="ex. Dacia Logan 2017"></label>
+   <label>Serviciu<select id="sv"></select></label>
+   <label>Data dorită<input id="dt" type="date"></label>
+   <label>Locația<select id="lo"><option>George Coșbuc 30</option><option>Orizontului 8</option></select></label>
+   <label class="full">Detalii<textarea id="ms" placeholder="Descrieți pe scurt problema"></textarea></label>
+   <p class="err" id="er" role="alert"></p>
+   <div class="full"><button class="btn red" type="submit"><svg><use href="#i-wa"/></svg>Trimite pe WhatsApp</button></div>
+   <div class="out" id="out" aria-live="polite"><p>Cererea e pregătită. Apăsați butonul de mai jos ca s-o trimiteți pe WhatsApp.</p><a class="btn red" id="wa" href="#"><svg><use href="#i-wa"/></svg>Deschide WhatsApp</a></div>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="intrebari">
+ <div class="wrap" style="max-width:900px">
+  <h2 style="margin-bottom:20px">Întrebări frecvente</h2>
+  <div id="faq"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><h3>Ioana Service</h3><p>Service auto și stație ITP în Câmpina, din 1991.</p><p style="margin-top:12px">IOANA SRL</p></div>
+  <div><h3>Contact</h3><p><a href="tel:+40244333724">0244 333 724</a></p><p><a href="tel:+40735875310">0735 875 310</a></p><p><a href="mailto:office@ioanaservice.ro">office@ioanaservice.ro</a></p></div>
+  <div><h3>Adresă</h3><p>Str. George Coșbuc nr. 30</p><p>Câmpina, jud. Prahova</p></div>
+ </div>
+ <div class="legal">
+  <span>© 2026 Ioana Service</span>
+  <a href="#">Politica de confidențialitate</a>
+  <a href="#">Politica cookies</a>
+  <a href="https://anpc.ro/ce-este-sal/">ANPC – SAL</a>
+  <a href="https://consumer-redress.ec.europa.eu/">Soluționarea online a litigiilor</a>
+ </div>
+</footer>
+
+<div class="bar"><a href="tel:+40244333724"><svg><use href="#i-phone"/></svg>Sună</a><a href="https://wa.me/40735875310"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svcs=[
+ ['s-diag','Diagnoză computerizată','Citirea erorilor și verificarea completă a sistemelor electronice.'],
+ ['s-mec','Mecanică auto','Distribuție, ambreiaj, suspensie, direcție și reparații de motor.'],
+ ['s-el','Electrică auto','Baterie, alternator, electromotor, lumini și instalație electrică.'],
+ ['s-brk','Frâne','Plăcuțe, discuri, lichid de frână și verificarea sistemului.'],
+ ['s-oil','Revizii și schimb de ulei','Ulei, filtre și inspecții de întreținere periodică.'],
+ ['s-tyre','Vulcanizare','Montaj, echilibrare și reparații anvelope.'],
+ ['s-body','Tinichigerie','Repararea caroseriei după lovituri, zgârieturi sau rugină.'],
+ ['s-paint','Vopsitorie','Vopsire parțială sau completă, cu potrivirea culorii.'],
+ ['s-ac','Aer condiționat','Încărcare freon, igienizare și verificarea etanșeității.'],
+ ['s-glass','Parbrize','Înlocuire parbrize și geamuri auto.'],
+ ['s-tow','Tractare și depanare','Vă aducem mașina în service dacă nu mai poate circula.'],
+ ['s-moto','Service moto','Întreținere, reparații și ITP pentru motociclete.']
+];
+document.getElementById('svcs').innerHTML=svcs.map(([i,t,d])=>`<article class="svc"><svg aria-hidden="true"><use href="#${i}"/></svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+const sv=document.getElementById('sv');
+sv.innerHTML=['ITP',...svcs.map(s=>s[1]),'Altceva'].map(t=>`<option>${t}</option>`).join('');
+
+const locs=[
+ {n:'Ioana Service',a:'Str. George Coșbuc nr. 30, Câmpina',t:['0244 333 724','0735 875 310'],h:[['Luni – Vineri','08:00 – 16:30'],['Sâmbătă','08:00 – 12:00'],['Duminică','Închis']],q:'Strada George Coșbuc 30, Câmpina'},
+ {n:'Ioana Service II',a:'Str. Orizontului nr. 8, Câmpina',t:['0723 268 183'],h:[['Luni – Vineri','08:00 – 16:30'],['Sâmbătă','Închis'],['Duminică','Închis']],q:'Strada Orizontului 8, Câmpina'}
+];
+const map=k=>`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#2b2e35"/><g stroke="#3d414a" stroke-width="10" fill="none"><path d="M-10 ${40+k*30}C120 ${20+k*20} 220 ${110-k*30} 410 ${80+k*10}"/><path d="M${120+k*60} -10 L${170+k*40} 160"/><path d="M-10 120 L410 ${100-k*40}"/></g><g stroke="#4a4f59" stroke-width="3" fill="none"><path d="M${260-k*80} -10 L${300-k*60} 160"/><path d="M-10 20 L410 ${40+k*20}"/></g><g transform="translate(${180+k*30} ${46})"><path d="M0 0a16 16 0 0 0-16 16c0 12 16 30 16 30s16-18 16-30A16 16 0 0 0 0 0z" fill="#d7261e" transform="translate(0 0)"/><circle cy="16" r="6" fill="#fff"/></g></svg>`;
+document.getElementById('lc').innerHTML=locs.map((l,k)=>`<article class="loc"><div class="map">${map(k)}</div><div class="in"><h3>${l.n}</h3><dl><dt>Adresă</dt><dd>${l.a}</dd><dt>Telefon</dt><dd>${l.t.map(x=>`<a href="tel:+4${x.replace(/\s/g,'')}">${x}</a>`).join('<br>')}</dd></dl><table class="hrs"><tbody>${l.h.map(([d,o])=>`<tr><td>${d}</td><td>${o}</td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:18px"><a class="btn red" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.q)}"><svg><use href="#i-pin"/></svg>Vezi pe hartă</a><a class="btn ghost" href="tel:+4${l.t[0].replace(/\s/g,'')}"><svg><use href="#i-phone"/></svg>Sună</a></div></div></article>`).join('');
+
+const faq=[
+ ['Trebuie să fac programare?','Pentru ITP și lucrări mai mari vă recomandăm programarea, ca să nu așteptați. Pentru verificări rapide puteți veni și direct, în programul de lucru.'],
+ ['Cât durează ITP-ul?','De regulă în jur de o oră pentru un autoturism, dacă nu apar defecte care trebuie remediate.'],
+ ['Aflu prețul înainte de reparație?','Da. După diagnoză vă spunem ce trebuie făcut și cât costă, iar lucrarea începe doar cu acordul dumneavoastră.'],
+ ['Pot aduce piesele mele?','Discutați cu noi la telefon înainte. În multe cazuri se poate, dar garanția depinde de proveniența pieselor.'],
+ ['Ce fac dacă mașina nu pornește?','Sunați-ne. Avem serviciu de tractare și depanare și vă aducem mașina în service.']
+];
+document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const dt=document.getElementById('dt');
+const t=new Date();dt.min=t.toISOString().slice(0,10);
+const f=document.getElementById('f'),er=document.getElementById('er'),out=document.getElementById('out'),wa=document.getElementById('wa');
+const g=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!g('nm')||g('tl').replace(/\D/g,'').length<9){er.textContent='Completați numele și un număr de telefon valid.';out.classList.remove('on');return}
+ er.textContent='';
+ const d=g('dt')?new Date(g('dt')).toLocaleDateString('ro-RO'):'oricând';
+ const txt=`Bună ziua! Aș dori o programare.\nNume: ${g('nm')}\nTelefon: ${g('tl')}\nMașina: ${g('cr')||'-'}\nServiciu: ${g('sv')}\nData dorită: ${d}\nLocația: ${g('lo')}\nDetalii: ${g('ms')||'-'}`;
+ wa.href='https://wa.me/40735875310?text='+encodeURIComponent(txt);
+ out.classList.add('on');wa.focus();
+});
+}
+</script>
+</body>
+</html>
