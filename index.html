@@ -7,162 +7,189 @@
 <meta name="description" content="Ioana Service – service auto și stație ITP în Câmpina, din 1991. Diagnoză computerizată, mecanică, electrică, tinichigerie, vopsitorie, vulcanizare, ITP auto, moto și camioane.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sturdy, local, trustworthy — a workshop that has done this since 1991
-   IDEA: the service bay — a car on the lift, the job card, the ITP sticker
-   PICTURE: layered SVG garage bay with a car raised on a lift, hills of Prahova behind
-   COLOUR and TYPE: graphite + signal red + warm white; Barlow Condensed signage + Barlow
-   LAYOUT: full-width bands, hero split, service grid, two locations, booking form */
+/* VOICE: direct, mechanic-to-driver, a little cheeky
+   IDEA: the car's own dashboard — warning lights explain the services, the ITP sticker, the odometer, the job card
+   PICTURE: a lit instrument cluster on a hazard-yellow field
+   COLOUR and TYPE: workshop yellow, tyre black, warning red; Archivo expanded black + Archivo
+   LAYOUT: full-bleed bands, clickable warning-light board, punched ITP months, job-card form */
 :root{color-scheme:light dark;
---bg:light-dark(#f6f4f0,#121317);--ink:light-dark(#17181c,#ecebe7);--mut:light-dark(#5b5d63,#a4a6ad);
---card:light-dark(#ffffff,#1b1d22);--line:light-dark(#e2ded6,#2a2d33);
---dk:#17181c;--dk2:#22242a;--red:#d7261e;--red2:#b81e17;--paper:#f6f4f0}
+--bg:light-dark(#f3f1ea,#0f0f10);--ink:light-dark(#111,#f1efe8);--mut:light-dark(#55534d,#a9a69c);
+--card:light-dark(#fff,#19191b);--line:light-dark(#111,#3a3a3d);--soft:light-dark(#e4e1d6,#26262a);
+--y:#ffd21f;--k:#111112;--r:#e5261b;--g:#2fbf5b;--amb:#ffb000}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:22px;font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:900;font-variation-settings:"wdth" 125;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.5px}
+h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(30px,4.2vw,50px)}h3{font-size:20px;font-weight:800;font-variation-settings:"wdth" 110}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.band{padding:clamp(48px,7vw,100px) max(5vw,16px)}
+.mono{font-family:"JetBrains Mono",monospace}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;font-weight:800;font-variation-settings:"wdth" 112;text-decoration:none;border:3px solid var(--k);cursor:pointer;font-size:16px;font-family:inherit;background:var(--k);color:#fff;box-shadow:5px 5px 0 var(--r);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--r)}
+.btn.lt{background:transparent;color:var(--k);box-shadow:none}
 .btn svg{width:20px;height:20px}
-.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red2)}
-.btn.ghost{border-color:currentColor;background:transparent}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
 /* header */
-header{position:sticky;top:0;z-index:20;background:var(--dk);color:#fff;border-bottom:3px solid var(--red)}
-.hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Barlow Condensed";font-weight:700;font-size:26px;letter-spacing:.5px}
-.logo b{color:var(--red)}
-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav a{text-decoration:none;padding:10px 12px;border-radius:4px;font-weight:500;opacity:.9}
-nav a:hover{background:#ffffff14;opacity:1}
-.hd .btn{min-height:42px;padding:0 16px}
-@media(max-width:900px){nav{display:none}.hd .btn{margin-left:auto}}
+header{position:sticky;top:0;z-index:20;background:var(--k);color:#fff}
+.hd{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-variation-settings:"wdth" 125;font-size:21px;letter-spacing:-.3px}
+.logo i{display:grid;place-items:center;width:34px;height:34px;background:var(--y);color:var(--k);font-style:normal;border-radius:50%;font-size:18px}
+nav{display:flex;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;font-weight:600;color:#ddd}
+nav a:hover{color:var(--y)}
+.call{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:var(--k);font-weight:800;padding:0 16px;min-height:44px;text-decoration:none}
+.call svg{width:18px;height:18px}
+@media(max-width:940px){nav{display:none}.call{margin-left:auto}}
 /* hero */
-.hero{background:var(--dk);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p.lead{font-size:19px;color:#d4d4d8;max-width:34em;margin:18px 0 28px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero .fig{aspect-ratio:16/11;border-radius:10px;overflow:hidden}
-.hero .fig svg{width:100%;height:100%;display:block}
-.tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;padding:4px 10px;border-radius:3px;margin-bottom:16px;font-size:15px}
+.hero{background:var(--y);color:var(--k);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:repeating-linear-gradient(-45deg,var(--k) 0 18px,var(--y) 18px 36px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,60px);align-items:center;padding-bottom:20px}
+.hero p{font-size:19px;max-width:30em;margin:20px 0 30px;font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:16px}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-weight:700;margin-bottom:18px;font-size:15px}
+.kicker b{background:var(--k);color:var(--y);padding:3px 9px}
+.cluster{width:100%;height:auto;display:block;filter:drop-shadow(10px 12px 0 rgba(0,0,0,.18))}
+.ndl{transform-origin:0 0;transform:rotate(-120deg);animation:sweep 2.4s cubic-bezier(.3,.7,.2,1) .4s forwards}
+.ndl2{transform-origin:0 0;transform:rotate(-120deg);animation:sweep2 2.4s cubic-bezier(.3,.7,.2,1) .6s forwards}
+@keyframes sweep{60%{transform:rotate(110deg)}100%{transform:rotate(-20deg)}}
+@keyframes sweep2{60%{transform:rotate(100deg)}100%{transform:rotate(-55deg)}}
+.blink{animation:bl 1.6s steps(1) infinite}
+@keyframes bl{50%{opacity:.15}}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-/* facts */
-.facts{background:var(--red);color:#fff;padding:22px max(5vw,16px)}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.facts div{display:flex;flex-direction:column}
-.facts strong{font-family:"Barlow Condensed";font-size:34px;line-height:1}
-.facts span{opacity:.92}
-@media(max-width:700px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* services */
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
-.head p{color:var(--mut);max-width:36em;margin:10px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.svc svg{width:38px;height:38px;color:var(--red)}
-.svc p{margin:0;color:var(--mut);font-size:15.5px}
-/* itp */
-.itp{background:var(--dk2);color:#fff}
-.itp .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
-.sticker{aspect-ratio:1;max-width:300px;width:100%;margin:auto}
-.itp ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
-.itp li{display:flex;gap:12px;align-items:start}
-.itp li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/14px no-repeat}
-.itp p{color:#c9c9ce}
-@media(max-width:760px){.itp .wrap{grid-template-columns:minmax(0,1fr)}.sticker{max-width:200px}}
-/* about */
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
-.about p{color:var(--mut);margin:16px 0 0}
-.why{display:grid;gap:14px}
-.why div{border-left:4px solid var(--red);background:var(--card);padding:14px 18px;border-radius:0 6px 6px 0}
-.why b{display:block;font-size:17px}
-.why span{color:var(--mut);font-size:15.5px}
-@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+/* warning light board */
+.board-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:28px;align-items:stretch;margin-top:36px}
+.lights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:var(--k);padding:14px;border-radius:18px}
+.lt-b{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;border-radius:12px;background:#1d1d20;display:grid;place-items:center;gap:4px;position:relative;transition:background .2s}
+.lt-b svg{width:48%;height:48%;color:#3b3b40;transition:color .2s,filter .2s}
+.lt-b span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#77767a;font-weight:600}
+.lt-b:hover svg{color:#6d6c72}
+.lt-b[aria-pressed=true]{background:#232326}
+.lt-b[aria-pressed=true] svg{color:var(--c);filter:drop-shadow(0 0 10px var(--c))}
+.lt-b[aria-pressed=true] span{color:#eee}
+.lt-b:focus-visible{outline:3px solid var(--y)}
+.info{background:var(--card);border:3px solid var(--line);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:12px}
+.info .st{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.info .st i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.info p{margin:0;color:var(--mut)}
+.info .do{border-top:2px dashed var(--soft);padding-top:12px;color:var(--ink)}
+.info .btn{margin-top:auto;align-self:start}
+.extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.extra span{border:2px solid var(--line);padding:8px 14px;font-weight:700;font-size:15px;background:var(--card)}
+@media(max-width:860px){.board-in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.lt-b span{display:none}}
+/* ITP */
+.itp{background:var(--k);color:#f1efe8}
+.itp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.itp p{color:#bdbab0}
+.stk{background:#fff;color:var(--k);border-radius:14px;padding:22px;max-width:440px;width:100%;margin:auto;transform:rotate(-2.5deg);box-shadow:10px 10px 0 var(--y)}
+.stk header{all:unset;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--k);padding-bottom:10px;margin-bottom:14px}
+.stk header b{font-size:34px;font-weight:900;font-variation-settings:"wdth" 125}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.mo{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;border:2px solid var(--k);border-radius:50%;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(14px,2.4vw,18px)}
+.mo[aria-pressed=true]{background:radial-gradient(circle,#fff 0 30%,var(--k) 31%);color:transparent}
+.mo:focus-visible{outline:3px solid var(--r)}
+.stk .out{margin-top:14px;font-weight:600;min-height:3.2em;font-size:15.5px}
+.itp ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
+.itp li{padding-left:30px;position:relative}
+.itp li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;background:var(--y);clip-path:polygon(0 0,100% 50%,0 100%)}
+.itp .btn{background:var(--y);color:var(--k);border-color:var(--y)}
+@media(max-width:820px){.itp .wrap{grid-template-columns:minmax(0,1fr)}}
+/* odometer */
+.odo-b .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.odo{display:flex;gap:6px;background:var(--k);padding:14px;border-radius:12px;width:max-content;max-width:100%;box-shadow:8px 8px 0 var(--y)}
+.odo span{display:grid;place-items:center;width:clamp(44px,7vw,74px);height:clamp(64px,10vw,104px);background:linear-gradient(#fafafa,#d9d9d9 48%,#bdbdbd 50%,#e9e9e9);color:var(--k);font:700 clamp(36px,6vw,64px)/1 "JetBrains Mono",monospace;border-radius:6px}
+.odo span.r{background:linear-gradient(#ff5b4f,#c7180e 48%,#a9130b 50%,#e0342a);color:#fff}
+.odo-l{margin-top:14px;font-weight:700;color:var(--mut)}
+.odo-b p{color:var(--mut);margin:16px 0 0}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.pts div{border-top:3px solid var(--line);padding-top:10px}
+.pts b{display:block;font-weight:800}
+.pts span{color:var(--mut);font-size:15px}
+@media(max-width:820px){.odo-b .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.pts{grid-template-columns:minmax(0,1fr)}}
 /* locations */
-.locs{background:var(--card);border-block:1px solid var(--line)}
-.lc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.loc{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
-.loc .map{height:150px;background:var(--dk2)}
-.loc .map svg{width:100%;height:100%;display:block}
-.loc .in{padding:22px}
-.loc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0 18px}
-.loc dt{color:var(--mut)}.loc dd{margin:0;font-weight:500}
-.loc .row{display:flex;gap:10px;flex-wrap:wrap}
-.loc .btn{min-height:44px;padding:0 16px;font-size:15px}
-.hrs{width:100%;border-collapse:collapse;margin-top:6px}
-.hrs td{padding:5px 0;border-bottom:1px dashed var(--line)}.hrs td:last-child{text-align:right;white-space:nowrap;font-weight:500}
+.locs{background:var(--soft)}
+.lc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.loc{background:var(--card);border:3px solid var(--line);padding:clamp(20px,3vw,30px)}
+.plate{display:inline-flex;align-items:stretch;border:3px solid var(--k);border-radius:7px;background:#fff;color:var(--k);font:700 clamp(22px,3vw,30px)/1 "JetBrains Mono",monospace;overflow:hidden;margin-bottom:18px}
+.plate i{background:#1f46b8;color:#fff;font:700 13px/1 Archivo,sans-serif;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:6px 7px;font-style:normal}
+.plate i::before{content:"★";color:var(--y);font-size:11px;margin-bottom:4px}
+.plate b{padding:9px 14px;letter-spacing:2px}
+.loc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0 0 18px}
+.loc dt{color:var(--mut)}.loc dd{margin:0;font-weight:600}
+.hrs{width:100%;border-collapse:collapse;margin-bottom:22px}
+.hrs td{padding:7px 0;border-bottom:2px dotted var(--soft)}
+.hrs td:last-child{text-align:right;white-space:nowrap;font-family:"JetBrains Mono",monospace;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.loc .btn{min-height:46px;padding:0 18px;font-size:15px;box-shadow:4px 4px 0 var(--r)}
+.loc .btn.lt{color:var(--ink);border-color:var(--line)}
 @media(max-width:760px){.lc{grid-template-columns:minmax(0,1fr)}}
-/* booking */
-.book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+/* job card */
+.book .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
 .book aside p{color:var(--mut)}
-form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.card{background:light-dark(#fffdf4,#1a1a1c);border:3px solid var(--line);position:relative;padding:0;box-shadow:8px 8px 0 var(--y)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--k);color:#fff;padding:12px 20px;font-weight:800;font-variation-settings:"wdth" 118}
+.card .top .mono{color:var(--y);font-size:14px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.f{display:grid;gap:4px;padding:12px 20px;border-bottom:2px solid var(--soft);font-size:13px;font-weight:700;color:var(--mut)}
+.f:nth-child(odd):not(.full){border-right:2px solid var(--soft)}
 .full{grid-column:1/-1}
-input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
-textarea{min-height:96px;resize:vertical}
-.out{grid-column:1/-1;display:none;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:16px}
-.out.on{display:block}
-.out p{margin:0 0 12px}
-.err{color:var(--red);font-weight:500;font-size:15px;grid-column:1/-1;margin:0;min-height:0}
-@media(max-width:760px){.book .wrap{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+input,select,textarea{font:500 16px Archivo,sans-serif;min-height:40px;padding:6px 0;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--r)}
+select option{background:var(--card)}
+textarea{min-height:80px;resize:vertical}
+.act{padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.err{color:var(--r);font-weight:700;margin:0}
+.ok{display:none;padding:0 20px 20px}.ok.on{display:block}
+.ok p{margin:0 0 12px;font-weight:600}
+@media(max-width:820px){.book .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.f:nth-child(odd):not(.full){border-right:0}}
 /* faq */
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;font-weight:600;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--red);font-size:24px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin:0 0 14px;color:var(--mut);max-width:60em}
+details{border-bottom:3px solid var(--line)}
+summary{cursor:pointer;font-weight:800;font-size:19px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;font-variation-settings:"wdth" 108}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--r)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--mut);max-width:62em}
 /* footer */
-footer{background:var(--dk);color:#c9c9ce;padding:48px max(5vw,16px) 96px}
-footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
-footer h3{color:#fff;font-size:20px;margin-bottom:10px}
-footer p{margin:4px 0}
-footer a{color:#fff}
-.legal{max-width:1240px;margin:32px auto 0;padding-top:20px;border-top:1px solid #33363d;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px}
+footer{background:var(--k);color:#bdbab0;padding:56px max(5vw,16px) 100px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h3{color:#fff;margin-bottom:10px}
+footer p{margin:4px 0}footer a{color:#fff}
+.legal{max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px solid #333;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
-/* mobile call bar */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr;background:var(--dk);border-top:3px solid var(--red)}
-.bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;color:#fff;font-weight:600;text-decoration:none}
-.bar a+a{background:#1f9d55}
+@media(min-width:701px){footer{padding-bottom:56px}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr}
+.bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;font-weight:800;text-decoration:none;background:var(--y);color:var(--k)}
+.bar a+a{background:var(--g);color:#fff}
 .bar svg{width:20px;height:20px}
 @media(max-width:700px){.bar{display:grid}}
-@media(min-width:701px){footer{padding-bottom:48px}}
-@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.car{animation:lift 6s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.car{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.ndl,.ndl2{animation:none;transform:rotate(-20deg)}.ndl2{transform:rotate(-55deg)}.blink{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></symbol>
- <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
- <symbol id="s-diag" viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 21h5l3-6 4 10 3-6h7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 33h10" stroke="currentColor" stroke-width="2.5"/></symbol>
- <symbol id="s-mec" viewBox="0 0 40 40"><path d="M27 6a7 7 0 0 0-6.6 9.3L7 28.7a2.8 2.8 0 0 0 4 4l13.4-13.4A7 7 0 0 0 33.6 11l-4.4 4.4-4-1-1-4L28.6 6A7 7 0 0 0 27 6z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
- <symbol id="s-el" viewBox="0 0 40 40"><path d="M22 4L10 22h9l-2 14 13-19h-9z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
- <symbol id="s-brk" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 13a14 14 0 0 1 9-7" fill="none" stroke="currentColor" stroke-width="6"/></symbol>
- <symbol id="s-oil" viewBox="0 0 40 40"><path d="M20 6s-9 11-9 17a9 9 0 0 0 18 0c0-6-9-17-9-17z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 24a5 5 0 0 0 5 5" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
- <symbol id="s-tyre" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 5v8M20 27v8M5 20h8M27 20h8" stroke="currentColor" stroke-width="2.5"/></symbol>
- <symbol id="s-body" viewBox="0 0 40 40"><path d="M5 26v-5l4-8h22l4 8v5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="28" r="3.5" fill="currentColor"/><circle cx="28" cy="28" r="3.5" fill="currentColor"/><path d="M11 13l2-5" stroke="currentColor" stroke-width="2.5"/></symbol>
- <symbol id="s-paint" viewBox="0 0 40 40"><rect x="8" y="5" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M28 10h5v8H18v5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="15" y="23" width="6" height="12" rx="1.5" fill="currentColor"/></symbol>
- <symbol id="s-ac" viewBox="0 0 40 40"><path d="M20 4v32M6 12l28 16M6 28l28-16" stroke="currentColor" stroke-width="2.5"/><path d="M16 7l4 4 4-4M16 33l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
- <symbol id="s-glass" viewBox="0 0 40 40"><path d="M5 28L9 11h22l4 17z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 22l5-6M20 23l3-4" stroke="currentColor" stroke-width="2.5"/></symbol>
- <symbol id="s-tow" viewBox="0 0 40 40"><path d="M3 27V15h14v12M17 19h7l4 5v3H17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M3 15l10-8 4 4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="9" cy="29" r="3" fill="currentColor"/><circle cx="24" cy="29" r="3" fill="currentColor"/><path d="M28 24h9" stroke="currentColor" stroke-width="2.5"/></symbol>
- <symbol id="s-moto" viewBox="0 0 40 40"><circle cx="9" cy="27" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="31" cy="27" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 27l7-10h8l7 10M24 17l-3-6h-4M18 22h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+ <symbol id="w-eng" viewBox="0 0 48 48"><path fill="currentColor" d="M14 14h12v4h-4v3h8l3 4h3v-4h4v14h-4v-4h-3l-4 6H16l-4-5H8v5H4V21h4v5h3l3-5h4v-3h-4z"/></symbol>
+ <symbol id="w-bat" viewBox="0 0 48 48"><path fill="currentColor" d="M10 13h6v-3h4v3h8v-3h4v3h6a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V16a3 3 0 0 1 3-3zm2 9v3h8v-3zm16 0v3h3v3h3v-3h3v-3h-3v-3h-3v3z"/></symbol>
+ <symbol id="w-oil" viewBox="0 0 48 48"><path fill="currentColor" d="M6 18l6-1 2 3h4v-3h-3v-3h9v3h-3v3h8l14-5v3L33 33H12v-9l-6-1zm34 9s3 4 3 6a3 3 0 0 1-6 0c0-2 3-6 3-6z"/></symbol>
+ <symbol id="w-brk" viewBox="0 0 48 48"><circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M9 11a20 20 0 0 0 0 26M39 11a20 20 0 0 1 0 26" fill="none" stroke="currentColor" stroke-width="3.5"/><path fill="currentColor" d="M22 16h4v11h-4zM22 29h4v4h-4z"/></symbol>
+ <symbol id="w-tyre" viewBox="0 0 48 48"><path d="M12 12c-4 6-4 18 0 24h24c4-6 4-18 0-24" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M10 40h28" stroke="currentColor" stroke-width="3.5" stroke-dasharray="4 3"/><path fill="currentColor" d="M22 15h4v12h-4zM22 30h4v4h-4z"/></symbol>
+ <symbol id="w-tmp" viewBox="0 0 48 48"><path fill="currentColor" d="M22 6h4v22a6 6 0 1 1-4 0zm4 6h7v3h-7zm0 7h7v3h-7z"/><path d="M6 38c3-3 6-3 9 0s6 3 9 0 6-3 9 0 6 3 9 0" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+ <symbol id="w-ac" viewBox="0 0 48 48"><path d="M24 5v38M8 14l32 20M8 34l32-20" stroke="currentColor" stroke-width="3.5"/><path d="M19 9l5 5 5-5M19 39l5-5 5 5M7 21l7-1-2-6M41 27l-7 1 2 6M7 27l7 1-2 6M41 21l-7-1 2-6" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+ <symbol id="w-abs" viewBox="0 0 48 48"><circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 11a20 20 0 0 0 0 26M40 11a20 20 0 0 1 0 26" fill="none" stroke="currentColor" stroke-width="3.5"/><text x="24" y="28.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="11" fill="currentColor">ABS</text></symbol>
 </svg>
 
 <header>
  <div class="hd">
-  <a class="logo" href="#top" aria-label="Ioana Service – acasă">
-   <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#d7261e"/><path d="M27 8a7 7 0 0 0-6.6 9.3L9 28.7a2.8 2.8 0 0 0 4 4l11.4-11.4A7 7 0 0 0 33.6 13l-4.4 4.4-4-1-1-4L28.6 8z" fill="#fff"/></svg>
-   IOANA <b>SERVICE</b></a>
-  <nav aria-label="Meniu">
-   <a href="#servicii">Servicii</a><a href="#itp">ITP</a><a href="#despre">Despre noi</a><a href="#locatii">Locații</a><a href="#programare">Programare</a><a href="#intrebari">Întrebări</a>
-  </nav>
-  <a class="btn red" href="tel:+40244333724"><svg><use href="#i-phone"/></svg>0244 333 724</a>
+  <a class="logo" href="#top"><i aria-hidden="true">i</i>IOANA SERVICE</a>
+  <nav aria-label="Meniu"><a href="#martori">Servicii</a><a href="#itp">ITP</a><a href="#despre">Despre</a><a href="#locatii">Locații</a><a href="#programare">Programare</a><a href="#intrebari">Întrebări</a></nav>
+  <a class="call" href="tel:+40244333724"><svg><use href="#i-phone"/></svg>0244 333 724</a>
  </div>
 </header>
 
@@ -170,125 +197,111 @@ footer a{color:#fff}
 <section class="band hero">
  <div class="wrap">
   <div>
-   <span class="tag">Câmpina · din 1991</span>
-   <h1>Service auto și stație ITP în Câmpina</h1>
-   <p class="lead">Diagnoză computerizată, mecanică, electrică, tinichigerie, vopsitorie și ITP pentru autoturisme, motociclete și camioane. Totul într-un singur loc, pe strada George Coșbuc.</p>
+   <div class="kicker"><b>Câmpina</b>service auto și ITP din 1991</div>
+   <h1>Ți s-a aprins un bec în bord?</h1>
+   <p>Îl stingem noi. Diagnoză, mecanică, electrică, tinichigerie, vopsitorie și ITP pentru mașini, motociclete și camioane, pe strada George Coșbuc.</p>
    <div class="ctas">
-    <a class="btn red" href="#programare">Programează-te online</a>
-    <a class="btn ghost" href="tel:+40244333724"><svg><use href="#i-phone"/></svg>Sună acum</a>
+    <a class="btn" href="#programare">Programează-te</a>
+    <a class="btn lt" href="#martori">Ce înseamnă becul?</a>
    </div>
   </div>
-  <div class="fig" role="img" aria-label="Ilustrație: mașină ridicată pe elevator într-un atelier, cu dealurile Prahovei în fundal">
-   <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice">
-    <defs>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b267"/><stop offset=".55" stop-color="#e86f4f"/><stop offset="1" stop-color="#7a2f3a"/></linearGradient>
-     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f36"/><stop offset="1" stop-color="#1c1e23"/></linearGradient>
-     <linearGradient id="carb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8443a"/><stop offset="1" stop-color="#a51b15"/></linearGradient>
-     <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d45"/><stop offset="1" stop-color="#22242a"/></linearGradient>
-     <radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="640" height="440" fill="url(#wall)"/>
-    <!-- open bay door showing hills -->
-    <rect x="70" y="60" width="500" height="250" fill="url(#sky)"/>
-    <circle cx="460" cy="150" r="34" fill="#ffe2a8" opacity=".9"/>
-    <path d="M70 250 L160 190 L240 230 L330 160 L420 220 L500 180 L570 215 V310 H70Z" fill="#5a2a3a"/>
-    <path d="M70 280 L150 240 L250 270 L350 225 L450 265 L570 240 V310 H70Z" fill="#3b1f2c"/>
-    <g fill="#2a1820"><path d="M120 300v-30l8-14 8 14v30z"/><path d="M505 300v-36l9-16 9 16v36z"/><path d="M200 302v-22l6-11 6 11v22z"/></g>
-    <!-- door frame + rolled shutter -->
-    <rect x="58" y="44" width="524" height="22" fill="#3c4048"/>
-    <g stroke="#4a4f58" stroke-width="2"><path d="M70 52h500M70 58h500"/></g>
-    <rect x="58" y="44" width="12" height="270" fill="#3c4048"/><rect x="570" y="44" width="12" height="270" fill="#3c4048"/>
-    <!-- floor -->
-    <path d="M0 310 H640 V440 H0Z" fill="url(#flr)"/>
-    <path d="M0 310 H640" stroke="#d7261e" stroke-width="4"/>
-    <g stroke="#ffffff" stroke-opacity=".07" stroke-width="2"><path d="M0 360H640M0 405H640M160 310L110 440M320 310V440M480 310L530 440"/></g>
-    <!-- lamp cone -->
-    <path d="M320 0 L170 330 H470Z" fill="url(#lamp)"/>
-    <rect x="290" y="0" width="60" height="10" rx="3" fill="#565b65"/>
-    <!-- lift posts -->
-    <rect x="150" y="150" width="20" height="170" fill="#c9cbd0"/><rect x="150" y="150" width="6" height="170" fill="#eef0f3"/>
-    <rect x="470" y="150" width="20" height="170" fill="#c9cbd0"/><rect x="484" y="150" width="6" height="170" fill="#9a9da4"/>
-    <rect x="140" y="316" width="40" height="8" rx="2" fill="#8d9097"/><rect x="460" y="316" width="40" height="8" rx="2" fill="#8d9097"/>
-    <g class="car">
-     <rect x="160" y="238" width="320" height="10" rx="3" fill="#7d8088"/>
-     <!-- car -->
-     <ellipse cx="320" cy="244" rx="150" ry="6" fill="#000" opacity=".35"/>
-     <path d="M182 222 C182 200 200 192 226 190 L262 160 C270 152 282 148 296 148 H372 C390 148 402 154 412 166 L436 190 C462 194 470 204 470 222 V230 H182Z" fill="url(#carb)"/>
-     <path d="M270 166 C276 160 284 157 294 157 H336 V190 H246Z" fill="#26303d"/>
-     <path d="M346 157 H372 C384 157 393 162 400 170 L418 190 H346Z" fill="#26303d"/>
-     <path d="M276 166 L292 160 L270 186 H258Z" fill="#fff" opacity=".18"/>
-     <path d="M190 206 H470" stroke="#ff8a7f" stroke-width="2" opacity=".6"/>
-     <rect x="452" y="200" width="16" height="8" rx="2" fill="#ffe7a1"/>
-     <rect x="183" y="202" width="12" height="8" rx="2" fill="#ffb3a8"/>
-     <g><circle cx="238" cy="230" r="24" fill="#16171b"/><circle cx="238" cy="230" r="12" fill="#9ea2aa"/><circle cx="238" cy="230" r="4" fill="#16171b"/></g>
-     <g><circle cx="414" cy="230" r="24" fill="#16171b"/><circle cx="414" cy="230" r="12" fill="#9ea2aa"/><circle cx="414" cy="230" r="4" fill="#16171b"/></g>
+  <svg class="cluster" viewBox="0 0 600 360" role="img" aria-label="Ilustrație: bord de mașină cu turometru, vitezometru și martori aprinși">
+   <defs>
+    <radialGradient id="gl" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#121214"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+   </defs>
+   <path d="M30 120 C30 50 90 20 170 20 H430 C510 20 570 50 570 120 V290 C570 320 550 340 520 340 H80 C50 340 30 320 30 290Z" fill="url(#rim)"/>
+   <path d="M44 124 C44 62 96 34 170 34 H430 C504 34 556 62 556 124 V286 C556 310 540 326 516 326 H84 C60 326 44 310 44 286Z" fill="#0d0d0f"/>
+   <g id="dial">
+    <circle r="112" fill="url(#gl)" stroke="#2e2e33" stroke-width="4"/>
+    <g stroke="#e9e7df" stroke-width="3">
+     <path d="M0-98V-84" transform="rotate(-120)"/><path d="M0-98V-84" transform="rotate(-90)"/><path d="M0-98V-84" transform="rotate(-60)"/><path d="M0-98V-84" transform="rotate(-30)"/><path d="M0-98V-84"/><path d="M0-98V-84" transform="rotate(30)"/><path d="M0-98V-84" transform="rotate(60)"/>
     </g>
-    <!-- tool cart + tyres -->
-    <g transform="translate(28 330)"><rect width="90" height="70" rx="4" fill="#d7261e"/><rect width="90" height="8" fill="#ff5148"/><path d="M10 28h70M10 48h70" stroke="#8f1611" stroke-width="3"/><circle cx="14" cy="76" r="6" fill="#111"/><circle cx="76" cy="76" r="6" fill="#111"/></g>
-    <g transform="translate(540 340)" fill="#16171b"><rect width="72" height="22" rx="10"/><rect y="24" width="72" height="22" rx="10"/><rect y="48" width="72" height="22" rx="10"/></g>
-    <g stroke="#2e3036" stroke-width="2"><path d="M548 351h56M548 375h56M548 399h56"/></g>
-   </svg>
+    <g stroke="#e5261b" stroke-width="4"><path d="M0-98V-84" transform="rotate(90)"/><path d="M0-98V-84" transform="rotate(120)"/></g>
+   </g>
+   <g transform="translate(178 190)">
+    <use href="#dial"/>
+    <g font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#cfcdc5" text-anchor="middle">
+     <text x="-62" y="40">0</text><text x="-72" y="-8">2</text><text x="-38" y="-56">4</text><text x="20" y="-66">6</text><text x="64" y="-30">8</text>
+    </g>
+    <text y="58" text-anchor="middle" font-family="Archivo,sans-serif" font-size="11" fill="#8a8880">x1000 rpm</text>
+    <g class="ndl2"><path d="M-3 10 L0 -92 L3 10Z" fill="#e5261b"/></g>
+    <circle r="12" fill="#222" stroke="#444" stroke-width="2"/>
+   </g>
+   <g transform="translate(422 190)">
+    <use href="#dial"/>
+    <g font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#cfcdc5" text-anchor="middle">
+     <text x="-62" y="40">0</text><text x="-72" y="-8">40</text><text x="-38" y="-56">80</text><text x="20" y="-66">120</text><text x="66" y="-30">160</text>
+    </g>
+    <rect x="-36" y="34" width="72" height="22" rx="4" fill="#0b0b0c" stroke="#333"/>
+    <text y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#ffd21f">1991 km</text>
+    <g class="ndl"><path d="M-3 10 L0 -92 L3 10Z" fill="#e5261b"/></g>
+    <circle r="12" fill="#222" stroke="#444" stroke-width="2"/>
+   </g>
+   <g transform="translate(300 60)">
+    <rect x="-46" y="-18" width="92" height="36" rx="18" fill="#161618" stroke="#2e2e33"/>
+    <use href="#w-eng" x="-38" y="-14" width="28" height="28" color="#ffb000" class="blink"/>
+    <use href="#w-oil" x="10" y="-14" width="28" height="28" color="#e5261b"/>
+   </g>
+   <g transform="translate(300 300)">
+    <use href="#w-bat" x="-60" y="-14" width="26" height="26" color="#e5261b"/>
+    <use href="#w-abs" x="-14" y="-14" width="26" height="26" color="#ffb000"/>
+    <use href="#w-tyre" x="32" y="-14" width="26" height="26" color="#ffb000"/>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<section class="band" id="martori">
+ <div class="wrap">
+  <h2>Apasă pe becul care ți s-a aprins</h2>
+  <p style="color:var(--mut);max-width:40em;margin:14px 0 0">Fiecare martor din bord înseamnă altceva. Află ce poate fi și cum te ajutăm.</p>
+  <div class="board-in">
+   <div class="lights" id="lights" role="group" aria-label="Martori de bord"></div>
+   <div class="info" id="info" aria-live="polite"></div>
   </div>
- </div>
-</section>
-
-<section class="facts" aria-label="Pe scurt">
- <div class="wrap">
-  <div><strong>35 de ani</strong><span>de activitate în Câmpina</span></div>
-  <div><strong>2 locații</strong><span>George Coșbuc și Orizontului</span></div>
-  <div><strong>ITP</strong><span>auto, moto și camioane</span></div>
-  <div><strong>Sâmbătă</strong><span>deschis până la 12:00</span></div>
- </div>
-</section>
-
-<section class="band" id="servicii">
- <div class="wrap">
-  <div class="head"><div><h2>Servicii</h2><p>De la o schimbare de ulei până la reparații de caroserie, mașina rămâne la un singur service.</p></div><a class="btn red" href="#programare">Cere o programare</a></div>
-  <div class="grid" id="svcs"></div>
+  <div class="extra" aria-label="Alte servicii"><span>Tinichigerie</span><span>Vopsitorie</span><span>Vulcanizare</span><span>Parbrize</span><span>Tractare și depanare</span><span>Service moto</span><span>Revizii periodice</span></div>
  </div>
 </section>
 
 <section class="band itp" id="itp">
  <div class="wrap">
-  <svg class="sticker" viewBox="0 0 200 200" role="img" aria-label="Ilustrație: timbru ITP">
-   <circle cx="100" cy="100" r="96" fill="#d7261e"/><circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/>
-   <text x="100" y="96" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58" fill="#fff">ITP</text>
-   <text x="100" y="126" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="16" fill="#fff">Câmpina</text>
-   <path d="M70 142h60" stroke="#fff" stroke-width="3"/>
-  </svg>
+  <div class="stk">
+   <header><b>ITP</b><span class="mono">CÂMPINA · PH</span></header>
+   <div class="months" id="months" role="group" aria-label="Luna în care expiră ITP-ul"></div>
+   <div class="out" id="mout">Alege luna în care îți expiră ITP-ul.</div>
+  </div>
   <div>
-   <h2>Stație ITP autorizată</h2>
-   <p>Faceți inspecția tehnică periodică la noi, fără drumuri în plus. Dacă apare ceva la verificare, rezolvăm pe loc în service.</p>
-   <ul>
-    <li>ITP pentru autoturisme și autoutilitare</li>
-    <li>ITP pentru motociclete</li>
-    <li>ITP pentru camioane</li>
-    <li>Remedierea defectelor în același loc, dacă este nevoie</li>
-   </ul>
-   <a class="btn red" href="#programare">Programează ITP</a>
+   <h2>Stație ITP chiar în service</h2>
+   <p>Faci inspecția tehnică la noi. Dacă iese ceva la verificare, mecanicii sunt la câțiva metri și rezolvăm pe loc.</p>
+   <ul><li>Autoturisme și autoutilitare</li><li>Motociclete</li><li>Camioane</li><li>Remedieri în aceeași zi, când se poate</li></ul>
+   <a class="btn" href="#programare">Programează ITP</a>
   </div>
  </div>
 </section>
 
-<section class="band about" id="despre">
+<section class="band odo-b" id="despre">
  <div class="wrap">
   <div>
-   <h2>Un service de familie, cu tradiție în Câmpina</h2>
-   <p>Ioana Service funcționează din 1991 pe strada George Coșbuc. În peste trei decenii am reparat mii de mașini din Câmpina și din împrejurimi, iar mulți clienți ne trec pragul de la prima până la ultima lor mașină.</p>
-   <p>Lucrăm cu echipamente de diagnoză computerizată și cu mecanici care cunosc atât mașinile noi, cât și pe cele mai vechi.</p>
+   <div class="odo" aria-label="35 de ani"><span>0</span><span>0</span><span>0</span><span>3</span><span class="r">5</span></div>
+   <div class="odo-l">ani pe drum, din 1991</div>
   </div>
-  <div class="why">
-   <div><b>Totul într-un singur loc</b><span>Diagnoză, reparație, vopsitorie și ITP, fără să umblați între ateliere.</span></div>
-   <div><b>Explicăm înainte să reparăm</b><span>Aflați ce are mașina și cât costă înainte de a începe lucrarea.</span></div>
-   <div><b>Experiență din 1991</b><span>O echipă stabilă, cu oameni care cunosc mașinile din zonă.</span></div>
-   <div><b>Ajutor și când nu porniți</b><span>Tractare și depanare dacă mașina nu mai poate ajunge singură.</span></div>
+  <div>
+   <h2>Service de familie, cu kilometri la bord</h2>
+   <p>Ioana Service lucrează în Câmpina din 1991. Mulți clienți au venit cu prima mașină și se întorc acum cu a patra. Asta spune mai mult decât orice reclamă.</p>
+   <div class="pts">
+    <div><b>Totul sub un acoperiș</b><span>Diagnoză, reparație, vopsitorie și ITP.</span></div>
+    <div><b>Preț spus dinainte</b><span>Lucrarea începe doar cu acordul tău.</span></div>
+    <div><b>Diagnoză computerizată</b><span>Știm ce are mașina, nu ghicim.</span></div>
+    <div><b>Tractare</b><span>Te aducem în service dacă nu mai pornește.</span></div>
+   </div>
   </div>
  </div>
 </section>
 
 <section class="band locs" id="locatii">
  <div class="wrap">
-  <div class="head"><div><h2>Locații și program</h2><p>Două puncte de lucru în Câmpina.</p></div></div>
+  <h2>Unde ne găsești</h2>
   <div class="lc" id="lc"></div>
  </div>
 </section>
@@ -296,28 +309,31 @@ footer a{color:#fff}
 <section class="band book" id="programare">
  <div class="wrap">
   <aside>
-   <h2>Programare online</h2>
-   <p>Completați formularul și trimiteți cererea direct pe WhatsApp. Vă confirmăm ora cât mai repede, în programul de lucru.</p>
-   <p>Preferați telefonul? Sunați la <a href="tel:+40244333724"><b>0244 333 724</b></a> sau <a href="tel:+40735875310"><b>0735 875 310</b></a>.</p>
+   <h2>Fișă de programare</h2>
+   <p>Completează fișa și trimite-o pe WhatsApp. Îți confirmăm ora cât mai repede, în programul de lucru.</p>
+   <p>Preferi telefonul? <a href="tel:+40244333724"><b>0244 333 724</b></a> sau <a href="tel:+40735875310"><b>0735 875 310</b></a>.</p>
   </aside>
-  <form id="f" novalidate>
-   <label>Nume<input id="nm" autocomplete="name" required></label>
-   <label>Telefon<input id="tl" type="tel" autocomplete="tel" inputmode="tel" required></label>
-   <label>Mașina (marcă, model)<input id="cr" placeholder="ex. Dacia Logan 2017"></label>
-   <label>Serviciu<select id="sv"></select></label>
-   <label>Data dorită<input id="dt" type="date"></label>
-   <label>Locația<select id="lo"><option>George Coșbuc 30</option><option>Orizontului 8</option></select></label>
-   <label class="full">Detalii<textarea id="ms" placeholder="Descrieți pe scurt problema"></textarea></label>
-   <p class="err" id="er" role="alert"></p>
-   <div class="full"><button class="btn red" type="submit"><svg><use href="#i-wa"/></svg>Trimite pe WhatsApp</button></div>
-   <div class="out" id="out" aria-live="polite"><p>Cererea e pregătită. Apăsați butonul de mai jos ca s-o trimiteți pe WhatsApp.</p><a class="btn red" id="wa" href="#"><svg><use href="#i-wa"/></svg>Deschide WhatsApp</a></div>
-  </form>
+  <div class="card">
+   <div class="top"><span>Fișă de lucru</span><span class="mono" id="no"></span></div>
+   <form id="f" novalidate>
+    <label class="f">Nume<input id="nm" autocomplete="name"></label>
+    <label class="f">Telefon<input id="tl" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label class="f">Mașina<input id="cr" placeholder="ex. Dacia Logan 2017"></label>
+    <label class="f">Nr. înmatriculare<input id="pl" placeholder="ex. PH 12 ABC" autocapitalize="characters"></label>
+    <label class="f">Lucrare<select id="sv"></select></label>
+    <label class="f">Data dorită<input id="dt" type="date"></label>
+    <label class="f full">Locația<select id="lo"><option>George Coșbuc 30</option><option>Orizontului 8</option></select></label>
+    <label class="f full">Ce simptome are mașina?<textarea id="ms" placeholder="ex. se aude un zgomot la frânare"></textarea></label>
+    <div class="act full"><button class="btn" type="submit"><svg><use href="#i-wa"/></svg>Trimite pe WhatsApp</button><p class="err" id="er" role="alert"></p></div>
+    <div class="ok full" id="ok" aria-live="polite"><p>Fișa e gata. Deschide WhatsApp ca s-o trimiți.</p><a class="btn" id="wa" href="#"><svg><use href="#i-wa"/></svg>Deschide WhatsApp</a></div>
+   </form>
+  </div>
  </div>
 </section>
 
 <section class="band" id="intrebari">
  <div class="wrap" style="max-width:900px">
-  <h2 style="margin-bottom:20px">Întrebări frecvente</h2>
+  <h2 style="margin-bottom:16px">Întrebări frecvente</h2>
   <div id="faq"></div>
  </div>
 </section>
@@ -325,70 +341,82 @@ footer a{color:#fff}
 
 <footer>
  <div class="wrap">
-  <div><h3>Ioana Service</h3><p>Service auto și stație ITP în Câmpina, din 1991.</p><p style="margin-top:12px">IOANA SRL</p></div>
+  <div><h3>Ioana Service</h3><p>Service auto și stație ITP în Câmpina, din 1991.</p><p style="margin-top:10px">IOANA SRL</p></div>
   <div><h3>Contact</h3><p><a href="tel:+40244333724">0244 333 724</a></p><p><a href="tel:+40735875310">0735 875 310</a></p><p><a href="mailto:office@ioanaservice.ro">office@ioanaservice.ro</a></p></div>
   <div><h3>Adresă</h3><p>Str. George Coșbuc nr. 30</p><p>Câmpina, jud. Prahova</p></div>
  </div>
- <div class="legal">
-  <span>© 2026 Ioana Service</span>
-  <a href="#">Politica de confidențialitate</a>
-  <a href="#">Politica cookies</a>
-  <a href="https://anpc.ro/ce-este-sal/">ANPC – SAL</a>
-  <a href="https://consumer-redress.ec.europa.eu/">Soluționarea online a litigiilor</a>
- </div>
+ <div class="legal"><span>© 2026 Ioana Service</span><a href="#">Politica de confidențialitate</a><a href="#">Politica cookies</a><a href="https://anpc.ro/ce-este-sal/">ANPC – SAL</a><a href="https://consumer-redress.ec.europa.eu/">Soluționarea online a litigiilor</a></div>
 </footer>
 
 <div class="bar"><a href="tel:+40244333724"><svg><use href="#i-phone"/></svg>Sună</a><a href="https://wa.me/40735875310"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
 
 <script>
 {
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const svcs=[
- ['s-diag','Diagnoză computerizată','Citirea erorilor și verificarea completă a sistemelor electronice.'],
- ['s-mec','Mecanică auto','Distribuție, ambreiaj, suspensie, direcție și reparații de motor.'],
- ['s-el','Electrică auto','Baterie, alternator, electromotor, lumini și instalație electrică.'],
- ['s-brk','Frâne','Plăcuțe, discuri, lichid de frână și verificarea sistemului.'],
- ['s-oil','Revizii și schimb de ulei','Ulei, filtre și inspecții de întreținere periodică.'],
- ['s-tyre','Vulcanizare','Montaj, echilibrare și reparații anvelope.'],
- ['s-body','Tinichigerie','Repararea caroseriei după lovituri, zgârieturi sau rugină.'],
- ['s-paint','Vopsitorie','Vopsire parțială sau completă, cu potrivirea culorii.'],
- ['s-ac','Aer condiționat','Încărcare freon, igienizare și verificarea etanșeității.'],
- ['s-glass','Parbrize','Înlocuire parbrize și geamuri auto.'],
- ['s-tow','Tractare și depanare','Vă aducem mașina în service dacă nu mai poate circula.'],
- ['s-moto','Service moto','Întreținere, reparații și ITP pentru motociclete.']
+const $=id=>document.getElementById(id);
+const L=[
+ {i:'w-eng',n:'Motor',c:'#ffb000',t:'Check engine',s:'Galben: verifică cât mai curând',d:'Senzor defect, aprindere, injecție sau sistemul de evacuare. Mașina poate merge, dar consumul și noxele cresc.',w:'Diagnoză computerizată, citim codul de eroare și reparăm cauza, nu doar ștergem becul.',sv:'Diagnoză computerizată'},
+ {i:'w-oil',n:'Ulei',c:'#e5261b',t:'Presiune ulei',s:'Roșu: oprește motorul',d:'Nivel prea mic de ulei sau pompă de ulei cu probleme. Continuarea drumului poate distruge motorul.',w:'Verificăm nivelul și pompa, schimbăm uleiul și filtrele, căutăm scurgerile.',sv:'Revizie și schimb de ulei'},
+ {i:'w-bat',n:'Baterie',c:'#e5261b',t:'Încărcare baterie',s:'Roșu: mergi direct la service',d:'Alternatorul nu mai încarcă bateria sau bateria e la final. Mașina se poate opri în mers.',w:'Testăm bateria, alternatorul și electromotorul și înlocuim ce e defect.',sv:'Electrică auto'},
+ {i:'w-brk',n:'Frâne',c:'#e5261b',t:'Sistem de frânare',s:'Roșu: nu continua drumul',d:'Lichid de frână scăzut, plăcuțe uzate sau frâna de mână trasă.',w:'Verificăm plăcuțele, discurile și lichidul și le înlocuim pe loc.',sv:'Frâne'},
+ {i:'w-abs',n:'ABS',c:'#ffb000',t:'ABS',s:'Galben: frânele merg, ABS-ul nu',d:'De obicei un senzor de roată murdar sau defect. La frânare bruscă roțile se pot bloca.',w:'Diagnoză pe sistemul ABS și înlocuirea senzorului sau a cablajului.',sv:'Diagnoză computerizată'},
+ {i:'w-tyre',n:'Anvelope',c:'#ffb000',t:'Presiune anvelope',s:'Galben: verifică roțile',d:'O roată are presiune scăzută, poate de la o pană lentă sau de la frig.',w:'Vulcanizare: reparăm pana, echilibrăm și verificăm senzorii TPMS.',sv:'Vulcanizare'},
+ {i:'w-tmp',n:'Temperatură',c:'#e5261b',t:'Temperatură motor',s:'Roșu: oprește și lasă motorul să se răcească',d:'Lichid de răcire scăzut, termostat, pompă de apă sau ventilator defect.',w:'Verificăm circuitul de răcire, garnitura de chiulasă și ventilatorul.',sv:'Mecanică auto'},
+ {i:'w-ac',n:'Climă',c:'#3fa9ff',t:'Aer condiționat',s:'Nu e martor de avarie',d:'Clima nu mai răcește sau miroase urât? Freonul s-a consumat sau filtrul e îmbâcsit.',w:'Încărcăm freonul, igienizăm instalația și verificăm etanșeitatea.',sv:'Aer condiționat'}
 ];
-document.getElementById('svcs').innerHTML=svcs.map(([i,t,d])=>`<article class="svc"><svg aria-hidden="true"><use href="#${i}"/></svg><h3>${t}</h3><p>${d}</p></article>`).join('');
-const sv=document.getElementById('sv');
-sv.innerHTML=['ITP',...svcs.map(s=>s[1]),'Altceva'].map(t=>`<option>${t}</option>`).join('');
+const lights=$('lights'),info=$('info');
+lights.innerHTML=L.map((l,k)=>`<button class="lt-b" type="button" aria-pressed="false" data-k="${k}" style="--c:${l.c}"><svg aria-hidden="true"><use href="#${l.i}"/></svg><span>${l.n}</span></button>`).join('');
+const pick=k=>{
+ lights.querySelectorAll('.lt-b').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+ const l=L[k];
+ info.style.setProperty('--c',l.c);
+ info.innerHTML=`<span class="st"><i></i>${l.s}</span><h3>${l.t}</h3><p>${l.d}</p><p class="do"><b>Ce facem noi:</b> ${l.w}</p><a class="btn" href="#programare" data-sv="${l.sv}">Programează: ${l.sv.toLowerCase()}</a>`;
+};
+lights.addEventListener('click',e=>{const b=e.target.closest('.lt-b');if(b)pick(+b.dataset.k)});
+info.addEventListener('click',e=>{const a=e.target.closest('[data-sv]');if(a)$('sv').value=a.dataset.sv});
+pick(0);
+
+const svs=['ITP','Diagnoză computerizată','Mecanică auto','Electrică auto','Frâne','Revizie și schimb de ulei','Vulcanizare','Aer condiționat','Tinichigerie','Vopsitorie','Parbrize','Tractare și depanare','Service moto','Altceva'];
+$('sv').innerHTML=svs.map(s=>`<option>${s}</option>`).join('');
+
+const RO=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+const months=$('months'),mout=$('mout'),now=new Date();
+months.innerHTML=RO.map((m,k)=>`<button class="mo" type="button" aria-pressed="false" aria-label="${m}" data-m="${k}">${k+1}</button>`).join('');
+months.addEventListener('click',e=>{
+ const b=e.target.closest('.mo');if(!b)return;
+ months.querySelectorAll('.mo').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const m=+b.dataset.m;let diff=m-now.getMonth();if(diff<0)diff+=12;
+ const book=RO[(m+11)%12];
+ mout.textContent=diff===0?`ITP-ul expiră luna asta. Programează-te cât mai repede!`:diff===1?`Mai ai o lună. Ideal ar fi să te programezi chiar acum.`:`Mai ai ${diff} luni. Te așteptăm în ${book}, cu câteva săptămâni înainte.`;
+ $('sv').value='ITP';
+});
 
 const locs=[
- {n:'Ioana Service',a:'Str. George Coșbuc nr. 30, Câmpina',t:['0244 333 724','0735 875 310'],h:[['Luni – Vineri','08:00 – 16:30'],['Sâmbătă','08:00 – 12:00'],['Duminică','Închis']],q:'Strada George Coșbuc 30, Câmpina'},
- {n:'Ioana Service II',a:'Str. Orizontului nr. 8, Câmpina',t:['0723 268 183'],h:[['Luni – Vineri','08:00 – 16:30'],['Sâmbătă','Închis'],['Duminică','Închis']],q:'Strada Orizontului 8, Câmpina'}
+ {p:'PH 30 GCO',n:'Ioana Service',a:'Str. George Coșbuc nr. 30, Câmpina',t:['0244 333 724','0735 875 310'],h:[['Luni – Vineri','08:00–16:30'],['Sâmbătă','08:00–12:00'],['Duminică','închis']],q:'Strada George Coșbuc 30, Câmpina'},
+ {p:'PH 08 ORZ',n:'Ioana Service II',a:'Str. Orizontului nr. 8, Câmpina',t:['0723 268 183'],h:[['Luni – Vineri','08:00–16:30'],['Sâmbătă','închis'],['Duminică','închis']],q:'Strada Orizontului 8, Câmpina'}
 ];
-const map=k=>`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#2b2e35"/><g stroke="#3d414a" stroke-width="10" fill="none"><path d="M-10 ${40+k*30}C120 ${20+k*20} 220 ${110-k*30} 410 ${80+k*10}"/><path d="M${120+k*60} -10 L${170+k*40} 160"/><path d="M-10 120 L410 ${100-k*40}"/></g><g stroke="#4a4f59" stroke-width="3" fill="none"><path d="M${260-k*80} -10 L${300-k*60} 160"/><path d="M-10 20 L410 ${40+k*20}"/></g><g transform="translate(${180+k*30} ${46})"><path d="M0 0a16 16 0 0 0-16 16c0 12 16 30 16 30s16-18 16-30A16 16 0 0 0 0 0z" fill="#d7261e" transform="translate(0 0)"/><circle cy="16" r="6" fill="#fff"/></g></svg>`;
-document.getElementById('lc').innerHTML=locs.map((l,k)=>`<article class="loc"><div class="map">${map(k)}</div><div class="in"><h3>${l.n}</h3><dl><dt>Adresă</dt><dd>${l.a}</dd><dt>Telefon</dt><dd>${l.t.map(x=>`<a href="tel:+4${x.replace(/\s/g,'')}">${x}</a>`).join('<br>')}</dd></dl><table class="hrs"><tbody>${l.h.map(([d,o])=>`<tr><td>${d}</td><td>${o}</td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:18px"><a class="btn red" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.q)}"><svg><use href="#i-pin"/></svg>Vezi pe hartă</a><a class="btn ghost" href="tel:+4${l.t[0].replace(/\s/g,'')}"><svg><use href="#i-phone"/></svg>Sună</a></div></div></article>`).join('');
+const tel=x=>'+4'+x.replace(/\s/g,'');
+$('lc').innerHTML=locs.map(l=>`<article class="loc"><div class="plate"><i>RO</i><b>${l.p}</b></div><h3 style="margin-bottom:12px">${l.n}</h3><dl><dt>Adresă</dt><dd>${l.a}</dd><dt>Telefon</dt><dd>${l.t.map(x=>`<a href="tel:${tel(x)}">${x}</a>`).join('<br>')}</dd></dl><table class="hrs"><tbody>${l.h.map(([d,o])=>`<tr><td>${d}</td><td>${o}</td></tr>`).join('')}</tbody></table><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.q)}">Vezi pe hartă</a><a class="btn lt" href="tel:${tel(l.t[0])}"><svg><use href="#i-phone"/></svg>Sună</a></div></article>`).join('');
 
 const faq=[
- ['Trebuie să fac programare?','Pentru ITP și lucrări mai mari vă recomandăm programarea, ca să nu așteptați. Pentru verificări rapide puteți veni și direct, în programul de lucru.'],
- ['Cât durează ITP-ul?','De regulă în jur de o oră pentru un autoturism, dacă nu apar defecte care trebuie remediate.'],
- ['Aflu prețul înainte de reparație?','Da. După diagnoză vă spunem ce trebuie făcut și cât costă, iar lucrarea începe doar cu acordul dumneavoastră.'],
- ['Pot aduce piesele mele?','Discutați cu noi la telefon înainte. În multe cazuri se poate, dar garanția depinde de proveniența pieselor.'],
- ['Ce fac dacă mașina nu pornește?','Sunați-ne. Avem serviciu de tractare și depanare și vă aducem mașina în service.']
+ ['Trebuie să fac programare?','Pentru ITP și lucrări mai mari, da, ca să nu aștepți. Pentru verificări rapide poți veni și direct, în programul de lucru.'],
+ ['Cât durează ITP-ul?','De regulă în jur de o oră pentru un autoturism, dacă nu apar defecte de remediat.'],
+ ['Aflu prețul înainte de reparație?','Da. După diagnoză îți spunem ce trebuie făcut și cât costă, iar lucrarea începe doar cu acordul tău.'],
+ ['Pot aduce piesele mele?','Sună-ne înainte. De multe ori se poate, dar garanția depinde de proveniența pieselor.'],
+ ['Ce fac dacă mașina nu pornește?','Sună-ne. Avem tractare și depanare și îți aducem mașina în service.']
 ];
-document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+$('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-const dt=document.getElementById('dt');
-const t=new Date();dt.min=t.toISOString().slice(0,10);
-const f=document.getElementById('f'),er=document.getElementById('er'),out=document.getElementById('out'),wa=document.getElementById('wa');
-const g=id=>document.getElementById(id).value.trim();
-f.addEventListener('submit',e=>{
+$('no').textContent='Nr. '+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+$('dt').min=now.toISOString().slice(0,10);
+const g=id=>$(id).value.trim();
+$('f').addEventListener('submit',e=>{
  e.preventDefault();
- if(!g('nm')||g('tl').replace(/\D/g,'').length<9){er.textContent='Completați numele și un număr de telefon valid.';out.classList.remove('on');return}
- er.textContent='';
+ if(!g('nm')||g('tl').replace(/\D/g,'').length<9){$('er').textContent='Completează numele și un telefon valid.';$('ok').classList.remove('on');return}
+ $('er').textContent='';
  const d=g('dt')?new Date(g('dt')).toLocaleDateString('ro-RO'):'oricând';
- const txt=`Bună ziua! Aș dori o programare.\nNume: ${g('nm')}\nTelefon: ${g('tl')}\nMașina: ${g('cr')||'-'}\nServiciu: ${g('sv')}\nData dorită: ${d}\nLocația: ${g('lo')}\nDetalii: ${g('ms')||'-'}`;
- wa.href='https://wa.me/40735875310?text='+encodeURIComponent(txt);
- out.classList.add('on');wa.focus();
+ const txt=`Bună ziua! Aș dori o programare.\nNume: ${g('nm')}\nTelefon: ${g('tl')}\nMașina: ${g('cr')||'-'}\nNr. înmatriculare: ${g('pl')||'-'}\nLucrare: ${g('sv')}\nData dorită: ${d}\nLocația: ${g('lo')}\nSimptome: ${g('ms')||'-'}`;
+ $('wa').href='https://wa.me/40735875310?text='+encodeURIComponent(txt);
+ $('ok').classList.add('on');$('wa').focus();
 });
 }
 </script>
